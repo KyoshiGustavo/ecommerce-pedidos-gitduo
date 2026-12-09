@@ -6,7 +6,7 @@
 |---|---|
 | Equipe | Gustavo Kyoshi e João Miranda |
 | Branch prevista | `feature/crud-completo` |
-| Nº do Pull Request | Pendente |
+| Nº do Pull Request | #15 |
 | Equipe que testou o nosso sistema | Pendente da sessão entre equipes |
 | Equipe cujo sistema testamos | Pendente da sessão entre equipes |
 

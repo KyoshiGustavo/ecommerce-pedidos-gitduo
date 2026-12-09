@@ -1,6 +1,7 @@
 package com.senai.ecommerce.util;
 
 import java.util.Random;
+import java.time.Year;
 
 /**
  * Cálculos e formatações de apoio ao módulo de pedidos.
@@ -9,6 +10,7 @@ import java.util.Random;
 public class PedidoUtils {
 
     // ----------------------------------------------------- Regras de Negócio (Constantes)
+    private static final int LIMITE_SEQUENCIAL = 100_000;
     private static final double VALOR_POR_QUILO    = 7.50;
     private static final double FRETE_MINIMO       = 15.00;
     private static final double VALOR_FRETE_GRATIS = 300.00;
@@ -21,12 +23,12 @@ public class PedidoUtils {
 
     // ----------------------------------------------------- Identificação
     /**
-     * Gera o identificador visível do pedido no formato PED-2026-NNNNN.
+     * Gera o identificador visível do pedido no formato PED-AAAA-NNNNN.
      */
     public static String gerarNumeroDoPedido() {
         Random sorteio = new Random();
-        int sequencial = sorteio.nextInt(100000); // Sorteia de 0 a 99999
-        return String.format("PED-2026-%05d", sequencial);
+        int sequencial = sorteio.nextInt(LIMITE_SEQUENCIAL); // Sorteia de 0 a 99999
+        return String.format("PED-%04d-%05d", Year.now().getValue(), sequencial);
     }
 
     // ----------------------------------------------------- Cálculos

@@ -1,4 +1,5 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { HashRouter as Router, Routes, Route } from 'react-router-dom';
+import { Orders } from './pages/Orders';
 import { CartProvider } from './contexts/CartContext';
 import { Navbar } from './components/Navbar';
 import { Catalog } from './pages/Catalog';
@@ -14,6 +15,7 @@ export default function App() {
           <Navbar />
           <main>
             <Routes>
+              <Route path="/pedidos" element={<Orders />} />
               <Route path="/" element={<Catalog />} />
               <Route path="/carrinho" element={<Cart />} />
               <Route path="/produtos" element={<ProductManagement />} />
