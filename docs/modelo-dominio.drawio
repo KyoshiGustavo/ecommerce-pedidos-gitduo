@@ -1,0 +1,61 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Modelo de domínio">
+    <mxGraphModel dx="1050" dy="650" grid="1" page="1" pageWidth="1100" pageHeight="690">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="pessoa" parent="1" vertex="1" value="&lt;b&gt;Pessoa (abstrata)&lt;/b&gt;&lt;hr&gt;nome: String&lt;br&gt;documento: String&lt;br&gt;getIdentificacao(): String" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fillColor=#eff6ff;strokeColor=#4273a5;fontColor=#10263a">
+          <mxGeometry x="54" y="56" width="232" height="128" as="geometry"/>
+        </mxCell>
+        <mxCell id="cliente" parent="1" vertex="1" value="&lt;b&gt;Cliente&lt;/b&gt;&lt;hr&gt;id: Long&lt;br&gt;email, telefone, endereco: String&lt;br&gt;atualizarContato(...)" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fillColor=#eff6ff;strokeColor=#4273a5;fontColor=#10263a">
+          <mxGeometry x="54" y="244" width="232" height="128" as="geometry"/>
+        </mxCell>
+        <mxCell id="func" parent="1" vertex="1" value="&lt;b&gt;Funcionario&lt;/b&gt;&lt;hr&gt;matricula, cargo: String&lt;br&gt;getIdentificacao(): String" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fillColor=#eff6ff;strokeColor=#4273a5;fontColor=#10263a">
+          <mxGeometry x="54" y="438" width="232" height="106" as="geometry"/>
+        </mxCell>
+        <mxCell id="pedido" parent="1" vertex="1" value="&lt;b&gt;Pedido&lt;/b&gt;&lt;hr&gt;numero: Integer · data: LocalDate&lt;br&gt;situacao: SituacaoPedido&lt;br&gt;adicionarItem(...), getTotal()&lt;br&gt;finalizar(), pagar(processador)" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fillColor=#eff6ff;strokeColor=#4273a5;fontColor=#10263a">
+          <mxGeometry x="374" y="244" width="284" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="item" parent="1" vertex="1" value="&lt;b&gt;ItemPedido&lt;/b&gt;&lt;hr&gt;quantidade: int&lt;br&gt;precoPraticado: BigDecimal&lt;br&gt;getSubtotal(): BigDecimal" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fillColor=#eff6ff;strokeColor=#4273a5;fontColor=#10263a">
+          <mxGeometry x="750" y="244" width="250" height="128" as="geometry"/>
+        </mxCell>
+        <mxCell id="produto" parent="1" vertex="1" value="&lt;b&gt;Produto&lt;/b&gt;&lt;hr&gt;id: Long · codigo: String&lt;br&gt;preco: BigDecimal · ativo: boolean&lt;br&gt;quantidadeEmEstoque: int&lt;br&gt;temEstoqueDisponivel(...), baixarEstoque(...)" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fillColor=#eff6ff;strokeColor=#4273a5;fontColor=#10263a">
+          <mxGeometry x="750" y="56" width="250" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="processa" parent="1" vertex="1" value="&lt;b&gt;«interface» ProcessadorPagamento&lt;/b&gt;&lt;hr&gt;processar(BigDecimal): boolean&lt;br&gt;getDescricao(), getComprovante()" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fillColor=#eff6ff;strokeColor=#4273a5;fontColor=#10263a">
+          <mxGeometry x="374" y="57" width="284" height="111" as="geometry"/>
+        </mxCell>
+        <mxCell id="forma" parent="1" vertex="1" value="&lt;b&gt;FormaPagamento (abstrata)&lt;/b&gt;&lt;hr&gt;valor: BigDecimal&lt;br&gt;dataDoPagamento: LocalDate&lt;br&gt;getResumo(): String" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fillColor=#eff6ff;strokeColor=#4273a5;fontColor=#10263a">
+          <mxGeometry x="374" y="465" width="284" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="tipos" parent="1" vertex="1" value="&lt;b&gt;CartaoCredito · Boleto · Pix · Dinheiro&lt;/b&gt;&lt;hr&gt;Implementações com regras próprias&lt;br&gt;processar(BigDecimal): boolean" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fillColor=#eff6ff;strokeColor=#4273a5;fontColor=#10263a">
+          <mxGeometry x="750" y="465" width="276" height="111" as="geometry"/>
+        </mxCell>
+        <mxCell id="ligacao0" parent="1" edge="1" source="cliente" target="pessoa" value="estende" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=0;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ligacao1" parent="1" edge="1" source="func" target="pessoa" value="estende" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=0;exitX=0;exitY=0.45;entryX=0;entryY=0.55;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ligacao2" parent="1" edge="1" source="pedido" target="cliente" value="0..*  →  1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ligacao3" parent="1" edge="1" source="pedido" target="item" value="1  ·  1..*" style="edgeStyle=orthogonalEdgeStyle;html=1;startArrow=diamond;startFill=1;endArrow=none;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ligacao4" parent="1" edge="1" source="item" target="produto" value="0..*  →  1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ligacao5" parent="1" edge="1" source="pedido" target="processa" value="depende" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;endArrow=open;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ligacao6" parent="1" edge="1" source="forma" target="processa" value="implementa" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;endArrow=block;endFill=0;exitX=0;exitY=0.5;entryX=0;entryY=0.55;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ligacao7" parent="1" edge="1" source="tipos" target="forma" value="estendem" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=0;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

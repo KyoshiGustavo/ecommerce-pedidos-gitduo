@@ -1,6 +1,8 @@
 CREATE TABLE IF NOT EXISTS produto (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(150) NOT NULL,
+    codigo VARCHAR(36),
+    descricao VARCHAR(255),
     preco DECIMAL(15, 2) NOT NULL CHECK (preco > 0),
     quantidade INT NOT NULL CHECK (quantidade >= 0),
     ativo BOOLEAN NOT NULL DEFAULT TRUE,
@@ -12,6 +14,8 @@ CREATE TABLE IF NOT EXISTS cliente (
     nome VARCHAR(150) NOT NULL,
     documento VARCHAR(32) NOT NULL,
     email VARCHAR(254) NOT NULL,
+    telefone VARCHAR(40),
+    endereco VARCHAR(255),
     CONSTRAINT uq_cliente_documento UNIQUE (documento),
     CONSTRAINT uq_cliente_email UNIQUE (email)
 ) ENGINE=InnoDB;
@@ -22,6 +26,7 @@ CREATE TABLE IF NOT EXISTS pedido (
     cliente_id BIGINT NOT NULL,
     situacao VARCHAR(12) NOT NULL DEFAULT 'ABERTO',
     comprovante VARCHAR(255),
+    data DATE,
     CONSTRAINT uq_pedido_numero UNIQUE (numero),
     CONSTRAINT ck_pedido_situacao CHECK (situacao IN ('ABERTO', 'FINALIZADO', 'PAGO')),
     CONSTRAINT fk_pedido_cliente FOREIGN KEY (cliente_id)

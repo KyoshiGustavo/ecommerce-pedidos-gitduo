@@ -13,12 +13,17 @@ import com.senai.ecommerce.repositorio.RepositorioException;
 import com.senai.ecommerce.modelo.Cliente;
 import com.senai.ecommerce.modelo.Pedido;
 import com.senai.ecommerce.modelo.Produto;
+import com.senai.ecommerce.util.PedidoUtils;
 import java.math.BigDecimal;
 
 public class Aplicacao {
     public static void main(String[] args) {
         if (args.length > 0 && "--crud".equals(args[0])) {
             executarCrud(args);
+            return;
+        }
+        if (args.length > 0 && "--utilitarios".equals(args[0])) {
+            demonstrarUtilitarios();
             return;
         }
         demonstrarDominio();
@@ -37,6 +42,17 @@ public class Aplicacao {
         }
         new ConsoleCrud(new ProdutoDAO(conexoes), new ClienteDAO(conexoes), new PedidoDAO(conexoes),
             new ItemPedidoDAO(conexoes), new FinalizadorPedidoJdbc(conexoes)).executar(args);
+    }
+
+    private static void demonstrarUtilitarios() {
+        String[] nomes = {"Teclado", "Mouse"};
+        double[] precos = {120.00, 45.50};
+        int[] quantidades = {2, 1};
+        double subtotal = PedidoUtils.calcularSubtotal(precos, quantidades);
+        System.out.println(PedidoUtils.gerarNumeroDoPedido());
+        System.out.print(PedidoUtils.montarRecibo(nomes, precos, quantidades));
+        System.out.printf("Subtotal: %.2f | Frete: %.2f | Desconto: %.2f%n", subtotal,
+            PedidoUtils.calcularFrete(2.1, subtotal), PedidoUtils.calcularDesconto(subtotal));
     }
 
     private static void demonstrarDominio() {

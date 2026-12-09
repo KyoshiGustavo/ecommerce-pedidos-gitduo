@@ -4,12 +4,12 @@ const CartContext = createContext();
 
 export function CartProvider({ children }) {
   const [cart, setCart] = useState(() => {
-    const savedCart = localStorage.getItem('ecommerce_cart');
+    const savedCart = localStorage.getItem('techstore_api_cart_v1');
     return savedCart ? JSON.parse(savedCart) : [];
   });
 
   useEffect(() => {
-    localStorage.setItem('ecommerce_cart', JSON.stringify(cart));
+    localStorage.setItem('techstore_api_cart_v1', JSON.stringify(cart));
   }, [cart]);
 
   const addToCart = (product) => {
